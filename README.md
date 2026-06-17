@@ -1,16 +1,76 @@
-# React + Vite
+# Tensio 🎯
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+An interactive elastic SVG curve that follows your cursor and snaps back with a satisfying rubber-band effect — built with React and GSAP.
 
-Currently, two official plugins are available:
+---
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## ✨ Demo
 
-## React Compiler
+Move your mouse over the line and watch it bend toward your cursor. Leave the area and it elastically springs back to center.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+---
 
-## Expanding the ESLint configuration
+## 🛠️ Built With
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+- **React** — UI and state management
+- **GSAP** — smooth animation engine
+- **@gsap/react** — `useGSAP` hook for React integration
+- **Vite** — fast dev server and bundler
+
+---
+
+
+
+### Prerequisites
+
+- Node.js (v18+)
+- npm
+
+### Installation
+
+```bash
+# Clone the repository
+git clone https://github.com/ABHISHE9936e/Tensio.git
+
+# Navigate into the project
+cd tensio
+
+# Install dependencies
+npm install
+
+# Install GSAP
+npm install gsap @gsap/react
+
+# Start the dev server
+npm run dev
+```
+
+---
+
+
+
+## 🧠 How It Works
+
+The core is an SVG quadratic bezier curve (`Q` command):
+
+```
+M 10 250 Q [cursorX] [cursorY] 490 250
+```
+
+- `M 10 250` — start point (left)
+- `Q x y` — control point that pulls the curve toward the cursor
+- `490 250` — end point (right)
+
+**On mouse move:** the control point follows the cursor using `offsetX/offsetY`, bending the curve in real time via GSAP.
+
+**On mouse leave:** GSAP animates the control point back to center (`Q 250 250`) with an `elastic.out` ease for the snap-back effect.
+
+---
+
+## 📄 License
+
+MIT — free to use and modify.
+
+---
+
+> Made with ❤️ by Abhishek
